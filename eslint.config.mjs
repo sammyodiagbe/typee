@@ -13,6 +13,13 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // Disable set-state-in-effect for hooks and pages that need hydration patterns
+    files: ["hooks/**/*.ts", "hooks/**/*.tsx", "app/**/*.tsx"],
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
